@@ -1,0 +1,26 @@
+name: Create Cache (mtime test)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  create-cache:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create test file with old timestamp
+        run: |
+          mkdir -p cache-test
+          echo "hello master nyan" > cache-test/file.txt
+
+          # Set timestamp to Jan 1, 2020
+          touch -t 202001010000 cache-test/file.txt
+
+          echo "=== BEFORE CACHE SAVE ==="
+          stat cache-test/file.txt
+
+      - name: Save cache
+        uses: actions/cache@v4
+        with:
+          path: cache-test
+          key: mtime-test
