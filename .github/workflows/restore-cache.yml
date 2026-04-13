@@ -1,0 +1,24 @@
+name: Restore Cache (mtime test)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  restore-cache:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Restore cache
+        uses: actions/cache@v4
+        with:
+          path: cache-test
+          key: mtime-test
+
+      - name: Inspect restored file
+        run: |
+          echo "=== AFTER CACHE RESTORE ==="
+          stat cache-test/file.txt || echo "file missing?! meow??"
+
+          echo ""
+          echo "=== PARSED MTIME ==="
+          stat -c %y cache-test/file.txt || true
